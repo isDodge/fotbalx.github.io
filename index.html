@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootBalX</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #0d2610; /* Более темный зеленый фон */
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Контейнер для пузырьков */
+        .bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(42, 92, 42, 0.3);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+        
+        .bubble:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            left: 10%;
+            animation-duration: 16s;
+        }
+        
+        .bubble:nth-child(2) {
+            width: 20px;
+            height: 20px;
+            left: 20%;
+            animation-duration: 12s;
+            animation-delay: 1s;
+        }
+        
+        .bubble:nth-child(3) {
+            width: 50px;
+            height: 50px;
+            left: 35%;
+            animation-duration: 18s;
+            animation-delay: 2s;
+        }
+        
+        .bubble:nth-child(4) {
+            width: 80px;
+            height: 80px;
+            left: 50%;
+            animation-duration: 22s;
+            animation-delay: 0s;
+        }
+        
+        .bubble:nth-child(5) {
+            width: 35px;
+            height: 35px;
+            left: 55%;
+            animation-duration: 16s;
+            animation-delay: 1s;
+        }
+        
+        .bubble:nth-child(6) {
+            width: 45px;
+            height: 45px;
+            left: 65%;
+            animation-duration: 19s;
+            animation-delay: 3s;
+        }
+        
+        .bubble:nth-child(7) {
+            width: 25px;
+            height: 25px;
+            left: 75%;
+            animation-duration: 14s;
+            animation-delay: 2s;
+        }
+        
+        .bubble:nth-child(8) {
+            width: 60px;
+            height: 60px;
+            left: 80%;
+            animation-duration: 17s;
+            animation-delay: 1s;
+        }
+        
+        .bubble:nth-child(9) {
+            width: 30px;
+            height: 30px;
+            left: 70%;
+            animation-duration: 15s;
+            animation-delay: 4s;
+        }
+        
+        .bubble:nth-child(10) {
+            width: 55px;
+            height: 55px;
+            left: 25%;
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+        
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translateX(100px);
+                opacity: 0.6;
+            }
+            100% {
+                bottom: 1080px;
+                transform: translateX(-200px);
+                opacity: 0;
+            }
+        }
+        
+        .card {
+            background-color: #2a5c2a; /* Светло-зеленый фон карточки */
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 320px;
+            color: white;
+            z-index: 1;
+        }
+        
+        .title {
+            font-size: 42px; /* Увеличенный размер */
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .yellow {
+            color: #ffcc00; /* Желтый цвет для X */
+        }
+        
+        .multiplier-card {
+            background-color: #2a5c2a;
+            border: 2px solid #ffcc00;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            }
+            100% {
+                transform: scale(1.03);
+                box-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+            }
+        }
+        
+        .multiplier {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background-color: #1a3c1a;
+            border-radius: 10px;
+            margin: 20px 0;
+            height: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: #ffcc00;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .timer {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .signal-btn {
+            background-color: #ffcc00;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            width: 100%;
+            color: #1a3c1a;
+        }
+        
+        .signal-btn:disabled {
+            background-color: #7a7a7a;
+            cursor: not-allowed;
+            color: white;
+        }
+        
+        .signal-btn:not(:disabled):hover {
+            background-color: #ffd633;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Контейнер для пузырьков -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    
+    <div class="card">
+        <div class="title">FootBa<span class="yellow">X</span></div>
+        
+        <div class="multiplier-card">
+            <div class="multiplier" id="multiplier">1.10 x</div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="timer" id="timer">Готово! Нажмите кнопку</div>
+        <button class="signal-btn" id="signalBtn">Получить сигнал</button>
+    </div>
+
+    <script>
+        // Элементы DOM
+        const multiplierElement = document.getElementById('multiplier');
+        const progressBar = document.getElementById('progressBar');
+        const timerElement = document.getElementById('timer');
+        const signalBtn = document.getElementById('signalBtn');
+        const multiplierCard = document.querySelector('.multiplier-card');
+        
+        // Настройки игры
+        const roundDuration = 5000; // Длительность раунда в миллисекундах (5 секунд)
+        let roundActive = false;
+        let progressInterval;
+        
+// Функция для генерации случайного множителя с нормальным распределением
+function generateMultiplier() {
+    // Используем нормальное распределение для большей вероятности средних значений
+    let multiplier;
+    
+    // Генерируем числа с нормальным распределением
+    do {
+        // Среднее значение = 2.75, стандартное отклонение = 0.6
+        const mean = 2.75;
+        const stdDev = 0.6;
+        
+        // Генерируем случайное число с нормальным распределением
+        const u1 = Math.random();
+        const u2 = Math.random();
+        const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+        multiplier = mean + stdDev * z;
+        
+        // Округляем до 2 знаков после запятой
+        multiplier = Math.round(multiplier * 100) / 100;
+        
+    } while (multiplier < 1.50 || multiplier > 4.00);
+    
+    return multiplier;
+}        
+        // Функция для обновления множителя
+        function updateMultiplier() {
+            const multiplier = generateMultiplier();
+            multiplierElement.textContent = `${multiplier.toFixed(2)} x`;
+        }
+        
+        // Функция для начала раунда
+        function startRound() {
+            if (roundActive) return;
+            
+            roundActive = true;
+            signalBtn.disabled = true;
+            
+            // Обновляем множитель
+            updateMultiplier();
+            
+            // Сбрасываем прогресс-бар
+            progressBar.style.width = '0%';
+            
+            let timeLeft = roundDuration / 1000; // В секундах
+            
+            // Обновляем таймер и прогресс-бар
+            progressInterval = setInterval(() => {
+                timeLeft -= 0.1;
+                const currentProgress = 100 - (timeLeft / (roundDuration / 1000)) * 100;
+                progressBar.style.width = `${currentProgress}%`;
+                timerElement.textContent = `Ожидание: ${timeLeft.toFixed(1)}с`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(progressInterval);
+                    roundActive = false;
+                    signalBtn.disabled = false;
+                    timerElement.textContent = 'Готово! Нажмите кнопку';
+                }
+            }, 100);
+        }
+        
+        // Обработчик нажатия на кнопку
+        signalBtn.addEventListener('click', startRound);
+        
+        // Инициализация при загрузке
+        updateMultiplier();
+        
+        // Динамическое создание дополнительных пузырьков
+        function createBubbles() {
+            const bubblesContainer = document.querySelector('.bubbles');
+            const bubbleCount = 15; // Количество дополнительных пузырьков
+            
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // Случайный размер
+                const size = Math.random() * 60 + 10;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // Случайная позиция
+                bubble.style.left = `${Math.random() * 100}%`;
+                
+                // Случайная продолжительность анимации
+                const duration = Math.random() * 10 + 10;
+                bubble.style.animationDuration = `${duration}s`;
+                
+                // Случайная задержка
+                const delay = Math.random() * 5;
+                bubble.style.animationDelay = `${delay}s`;
+                
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+        
+        // Создаем дополнительные пузырьки после загрузки страницы
+        window.addEventListener('load', createBubbles);
+    </script>
+</body>
+</html>
